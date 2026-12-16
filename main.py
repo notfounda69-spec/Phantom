@@ -51,7 +51,7 @@ VERBOSE = False
 
 FALLBACK_API_BASE = "https://100067.connect.garena.com"
 FALLBACK_MAJOR_BASE = "https://loginbp.ppmainecoonghj.com"
-FALLBACK_RELEASE_VERSION = "OB55"
+FALLBACK_RELEASE_VERSION = "OB56"
 FALLBACK_APP_VER = {
     "BD": "1.132.21",
     "IND": "1.134.21",

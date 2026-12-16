@@ -42,7 +42,7 @@ import main as fast_creator
 
 # ==================== CONFIGURATION (BD + IND) ====================
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-RELEASE_VERSION = "OB55"
+RELEASE_VERSION = "OB56"
 DEFAULT_REGION = "BD"
 
 ACCOUNTS_FILE = os.path.join(CURRENT_DIR, "accounts.json")
@@ -559,7 +559,7 @@ def _jihad_banner():
         pass
     acc_cnt = len(_jihad_load_existing_accounts())
     lines = [
-        _box_top("⚡ PHANTOM GLORY STUDIO · OB55 ⚡", J.CYAN, W),
+        _box_top("⚡ PHANTOM GLORY STUDIO · OB56 ⚡", J.CYAN, W),
         _box_line(f"{J.GOLD}{J.B}★ PHANTOM BR RANK STUDIO ★{J.R}", J.CYAN, W),
         _box_line(f"{J.VIOLET}▸{J.R} {J.ICE}Servers:{J.R} {J.EMERALD}BD{J.R} {J.SLATE}/{J.R} {J.SKY}IND{J.R}  {J.SLATE}│{J.R}  {J.ICE}Name:{J.R} {J.PINK}PHANTOM STYLE{J.R}", J.CYAN, W),
         _box_mid(J.CYAN, W),

@@ -195,7 +195,7 @@ def bypass_human_reconnect_delay(attempt):
 # =========================== GUEST GEN (ZX_) ===========================
 GEN_uVer = "2018.4.12f1"
 GEN_GameVer = "1.132.21"
-GEN_ReleaseVer = "OB55"
+GEN_ReleaseVer = "OB56"
 GEN_UaUnity = f"UnityPlayer/{GEN_uVer} (UnityWebRequest/1.0, libcurl/8.5.0-DEV)"
 GEN_Hkey = "2ee44819e9b4598845141067b281621874d0d5d7af9d8f7e00c1e54715b7d1e3"
 GEN_Akey = GEN_Hkey.encode()
@@ -631,7 +631,7 @@ headers = {
     'Accept-Encoding': 'deflate, gzip',
     'Content-Type': 'application/x-www-form-urlencoded',
     'X-Unity-Version': '2018.4.12f1', 'X-GA-SV': '1791861029',
-    'X-GA': 'v1 1', 'ReleaseVersion': 'OB55'
+    'X-GA': 'v1 1', 'ReleaseVersion': 'OB56'
 }
 
 AES_KEY = b'Yg&tc%DEuh6%Zc^8'
@@ -889,7 +889,7 @@ def cache_get(uid):
                                     'iv_i': bytes.fromhex(a["iv_i"]) if (a.get("iv_i") and isinstance(a["iv_i"], str)) else (a.get("iv_i") or AES_IV),
                                     'functional_addrs': a.get("functional_addrs") or "202.81.106.94:39699",
                                     'informational_addrs': a.get("informational_addrs") or "202.81.106.13:39801",
-                                    'release_version': "OB55",
+                                    'release_version': "OB56",
                                     'client_version': "1.132.21",
                                     'server_url': a.get("server_url") or "https://clientbp.ppmainecoonghj.com",
                                     'login_host': a.get("server_url") or "https://clientbp.ppmainecoonghj.com",
@@ -928,7 +928,7 @@ def cache_get(uid):
                                                 'iv_i': bytes.fromhex(a["iv_i"]) if (a.get("iv_i") and isinstance(a["iv_i"], str)) else (a.get("iv_i") or AES_IV),
                                                 'functional_addrs': a.get("functional_addrs") or "202.81.106.94:39699",
                                                 'informational_addrs': a.get("informational_addrs") or "202.81.106.13:39801",
-                                                'release_version': "OB55",
+                                                'release_version': "OB56",
                                                 'client_version': "1.132.21",
                                                 'server_url': a.get("server_url") or "https://clientbp.ppmainecoonghj.com",
                                                 'login_host': a.get("server_url") or "https://clientbp.ppmainecoonghj.com",
@@ -1040,12 +1040,12 @@ async def version_config(region="ID"):
             if d.get("vercfg_sign"):
                 _VERCFG_SIGN_CACHE[reg] = str(d["vercfg_sign"])
             if su:
-                res = (lr or "OB55", rv or "1.132.21", su, gop_1, app_version)
+                res = (lr or "OB56", rv or "1.132.21", su, gop_1, app_version)
                 _VER_CACHE[reg] = (res, time.time())
                 return res
         except Exception as e:
             print_error(f"[VERCONFIG] {e}")
-        fallback = ("OB55", "1.132.21", "https://loginbp.ppmainecoonghj.com/", "https://ffmconnect.ppmainecoonghj.com", app_version or "1.132.21")
+        fallback = ("OB56", "1.132.21", "https://loginbp.ppmainecoonghj.com/", "https://ffmconnect.ppmainecoonghj.com", app_version or "1.132.21")
         _VER_CACHE[reg] = (fallback, time.time())
         return fallback
 
@@ -3019,7 +3019,7 @@ async def join_clan(jwt_token, clan_id):
             "Expect": "100-continue",
             "Authorization": f"Bearer {jwt_token}",
             "X-Unity-Version": "2018.4.12f1", "X-GA": "v1 1",
-            "ReleaseVersion": "OB55", "Content-Type": "application/octet-stream",
+            "ReleaseVersion": "OB56", "Content-Type": "application/octet-stream",
             "User-Agent": "UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)",
             "Host": base_url.replace("https://", ""),
             "Connection": "Keep-Alive", "Accept-Encoding": "gzip",
@@ -4377,7 +4377,7 @@ async def run_account_worker(ad, label, group_id=None, clan_override=None):
                             "host": ad['server_url'].replace("https://", "").split("/")[0],
                             "x-ga": "v1 1", "content-type": "application/x-www-form-urlencoded",
                             "accept-encoding": "deflate, gzip",
-                            "releaseversion": str(ad.get('release_version', 'OB55')),
+                            "releaseversion": str(ad.get('release_version', 'OB56')),
                             "user-agent": "UnityPlayer/2018.4.12f1 (UnityWebRequest/1.0, libcurl/8.5.0-DEV)", "accept": "*/*",
                             "x-unity-version": "2018.4.12f1",
                         }
@@ -4395,7 +4395,7 @@ async def run_account_worker(ad, label, group_id=None, clan_override=None):
         if ENABLE_HTTP_PING:
             _phost = str(ad.get('login_host') or PING_URL).rstrip('/')
             _purl = _phost if _phost.endswith('/Ping') else (_phost + '/Ping')
-            ping_task = asyncio.create_task(ping_worker(acc_id, ad['token'], ad.get('release_version', 'OB55'), region=reg, ping_url=_purl))
+            ping_task = asyncio.create_task(ping_worker(acc_id, ad['token'], ad.get('release_version', 'OB56'), region=reg, ping_url=_purl))
             if DEBUG_TEAM_PACKETS: print_success(f"[PING] Started {acc_id}")
 
         async def exp_refresher():
