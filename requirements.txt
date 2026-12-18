@@ -1,7 +1,0 @@
-requests
-aiohttp
-pycryptodome
-protobuf
-protobuf-decoder
-google-play-scraper
-urllib3
