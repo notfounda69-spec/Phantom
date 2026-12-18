@@ -942,7 +942,36 @@ def _select_server():
         print("Invalid choice! Enter 1 (BD) or 2 (IND).")
 
 
+def _start_status_server():
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    started = datetime.utcnow().strftime("%Y-%m-%d %H:%M:%S UTC")
+    page = (
+        "<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
+        "<title>PHANTOM</title><body style=\"font-family:system-ui;background:#0b0b10;color:#eee;"
+        "display:flex;min-height:100vh;align-items:center;justify-content:center;margin:0\">"
+        "<div style=text-align:center><h1 style=letter-spacing:.3em>PHANTOM</h1>"
+        f"<p style=color:#6f6>● Running</p><p style=color:#888>Started {started}</p></div></body>"
+    ).encode()
+
+    class H(BaseHTTPRequestHandler):
+        def do_GET(self):
+            self.send_response(200)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(page)))
+            self.end_headers()
+            self.wfile.write(page)
+
+        def log_message(self, *a):
+            pass
+
+    port = int(os.environ.get("PORT", "8080"))
+    srv = ThreadingHTTPServer(("0.0.0.0", port), H)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+
+
 def main():
+    _start_status_server()
     region = _select_server()
     print(f"\n{CYAN}[MX-AGENT Version Check] Checking live game version for {region}...{RESET}", flush=True)
     vc = check_version(region)
