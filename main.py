@@ -1,5 +1,6 @@
 #- coding: utf-8 -*-
 import os
+import sys
 import re
 import json
 import hmac
@@ -924,6 +925,14 @@ def _select_server():
     print(" │  [1] Bangladesh (BD)                  │")
     print(" │  [2] India (IND)                      │")
     print(" ╰───────────────────────────────────────╯")
+    env_ch = os.environ.get("SERVER", "").strip().upper()
+    if env_ch in ("1", "BD"):
+        return "BD"
+    if env_ch in ("2", "IND", "IN"):
+        return "IND"
+    if not sys.stdin or not sys.stdin.isatty():
+        print("SERVER not set, defaulting to BD (set SERVER=BD or SERVER=IND).")
+        return "BD"
     while True:
         s_ch = input("Select Server (1/2): ").strip().upper()
         if s_ch in ("1", "BD"):
